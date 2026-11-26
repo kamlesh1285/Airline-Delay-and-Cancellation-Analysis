@@ -1,0 +1,18 @@
+# Python virtual environment & caches
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# Large data files exceeding GitHub 100 MB limit
+data/raw/flights.parquet
+data/raw/flights.csv
+data/cleaned/flights_cleaned.csv
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
