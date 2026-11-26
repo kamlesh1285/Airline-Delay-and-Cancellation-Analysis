@@ -1,0 +1,83 @@
+erDiagram
+    DIM_AIRLINE {
+        VARCHAR2 airline_code PK
+        VARCHAR2 airline_name
+        NUMBER total_network_flights
+        NUMBER on_time_arrival_rate
+        NUMBER cancel_rate
+        DATE first_flight_date
+        DATE last_flight_date
+    }
+
+    DIM_AIRPORT {
+        VARCHAR2 airport_code PK
+        VARCHAR2 icao_code
+        VARCHAR2 airport_name
+        VARCHAR2 city
+        VARCHAR2 state
+        NUMBER latitude
+        NUMBER longitude
+        NUMBER elevation_ft
+        VARCHAR2 airport_type
+    }
+
+    DIM_DATE {
+        NUMBER date_key PK
+        DATE full_date
+        NUMBER year_num
+        NUMBER quarter_num
+        NUMBER month_num
+        VARCHAR2 month_name
+        NUMBER day_of_month
+        NUMBER day_of_week
+        VARCHAR2 day_name
+        NUMBER is_weekend
+    }
+
+    DIM_CANCELLATION_REASON {
+        VARCHAR2 cancellation_code PK
+        VARCHAR2 cancellation_reason
+        VARCHAR2 category_group
+    }
+
+    FACT_FLIGHTS {
+        NUMBER flight_id PK
+        NUMBER date_key FK
+        VARCHAR2 airline_code FK
+        VARCHAR2 origin_airport FK
+        VARCHAR2 dest_airport FK
+        VARCHAR2 cancellation_code FK
+        VARCHAR2 tail_number
+        NUMBER flight_number
+        VARCHAR2 route
+        VARCHAR2 sched_dep_time_str
+        VARCHAR2 dep_time_str
+        NUMBER dep_delay
+        NUMBER dep_del15
+        VARCHAR2 sched_arr_time_str
+        VARCHAR2 arr_time_str
+        NUMBER arr_delay
+        NUMBER arr_del15
+        NUMBER cancelled
+        NUMBER diverted
+        NUMBER sched_elapsed_time
+        NUMBER actual_elapsed_time
+        NUMBER duration_min
+        NUMBER air_time
+        NUMBER distance
+        NUMBER carrier_delay
+        NUMBER weather_delay
+        NUMBER nas_delay
+        NUMBER security_delay
+        NUMBER late_aircraft_delay
+        NUMBER is_early
+        NUMBER is_overnight
+        DATE arrival_date
+        VARCHAR2 delay_category
+    }
+
+    DIM_DATE ||--o{ FACT_FLIGHTS : "scheduled date (date_key)"
+    DIM_AIRLINE ||--o{ FACT_FLIGHTS : "operates (airline_code)"
+    DIM_AIRPORT ||--o{ FACT_FLIGHTS : "departs from (origin_airport)"
+    DIM_AIRPORT ||--o{ FACT_FLIGHTS : "arrives at (dest_airport)"
+    DIM_CANCELLATION_REASON ||--o{ FACT_FLIGHTS : "reason (cancellation_code)"
